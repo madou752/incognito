@@ -1,0 +1,3 @@
+#!/bin/sh
+# Reject any commit message that does not follow Conventional Commits
+cz check --commit-msg-file "$1"

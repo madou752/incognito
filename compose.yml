@@ -1,0 +1,11 @@
+services: {}
+
+volumes:
+  db-data:
+
+networks:
+  public:
+  back:
+    internal: true
+  db:
+    internal: true
