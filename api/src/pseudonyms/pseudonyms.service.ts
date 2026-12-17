@@ -21,9 +21,7 @@ export class PseudonymsService {
     private readonly pseudonyms: Repository<Pseudonym>,
   ) {}
 
-  async create(
-    name: string,
-  ): Promise<{ id: string; name: string; token: string }> {
+  async create(name: string) {
     const token = randomBytes(32).toString('hex');
     try {
       const { id } = await this.pseudonyms.save(

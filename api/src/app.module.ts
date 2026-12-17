@@ -1,9 +1,13 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { HealthModule } from './health/health.module.js';
-import { MessagesModule } from './messages/messages.module.js';
+import { HealthController } from './health/health.controller.js';
+import { Message } from './messages/message.entity.js';
+import { MessagesController } from './messages/messages.controller.js';
+import { MessagesService } from './messages/messages.service.js';
 import { CreateTables } from './migrations/create-tables.js';
-import { PseudonymsModule } from './pseudonyms/pseudonyms.module.js';
+import { Pseudonym } from './pseudonyms/pseudonym.entity.js';
+import { PseudonymsController } from './pseudonyms/pseudonyms.controller.js';
+import { PseudonymsService } from './pseudonyms/pseudonyms.service.js';
 
 @Module({
   imports: [
@@ -13,15 +17,13 @@ import { PseudonymsModule } from './pseudonyms/pseudonyms.module.js';
       username: process.env.POSTGRES_USER,
       password: process.env.POSTGRES_PASSWORD,
       database: process.env.POSTGRES_DB,
-      autoLoadEntities: true,
+      entities: [Pseudonym, Message],
       migrations: [CreateTables],
       migrationsRun: true,
-      uuidExtension: 'pgcrypto',
-      installExtensions: false,
     }),
-    PseudonymsModule,
-    MessagesModule,
-    HealthModule,
+    TypeOrmModule.forFeature([Pseudonym, Message]),
   ],
+  controllers: [PseudonymsController, MessagesController, HealthController],
+  providers: [PseudonymsService, MessagesService],
 })
 export class AppModule {}

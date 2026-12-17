@@ -6,7 +6,6 @@
   "scripts": {
     "build": "nest build",
     "start:dev": "nest start --watch --preserveWatchOutput",
-    "start:prod": "node dist/main.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -26,7 +25,6 @@
     "@nestjs/cli": "^12.0.15",
     "@types/node": "^22.20.8",
     "typescript": "^6.0.2",
-    "vite": "^8.0.0",
     "vitest": "^4.1.2"
   }
 }
