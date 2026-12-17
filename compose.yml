@@ -59,6 +59,22 @@ services:
       api:
         condition: service_healthy
 
+  thread:
+    build:
+      context: ./thread
+      target: dev
+    ports:
+      - "80:8080"
+    volumes:
+      - ./thread:/app
+      - /app/node_modules
+    networks:
+      - public
+      - back
+    depends_on:
+      api:
+        condition: service_healthy
+
 volumes:
   db-data:
 
