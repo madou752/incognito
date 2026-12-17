@@ -35,3 +35,9 @@
 - Décision : les valeurs sont dans `.env`, non versionné (ignoré par `.gitignore`). `.env.example` est versionné avec des valeurs factices. `compose.yml` lit les valeurs par interpolation `${POSTGRES_PASSWORD}`.
 - Alternatives écartées : mot de passe écrit en dur dans `compose.yml` (il finirait sur GitHub), Docker secrets (prévus pour Swarm, plus lourds pour un environnement de dev).
 - Pourquoi : aucun secret dans l'historique Git. Un nouveau développeur copie `.env.example` en `.env` et choisit ses propres valeurs.
+
+## 7. Healthcheck de la base
+- Contexte : un conteneur « démarré » ne veut pas dire que PostgreSQL accepte déjà des connexions.
+- Décision : healthcheck `pg_isready -U $POSTGRES_USER -d $POSTGRES_DB` toutes les 5 s. L'API attendra `condition: service_healthy`.
+- Alternatives écartées : `depends_on` simple (attend seulement le démarrage du conteneur), boucle de retry dans le code de l'API.
+- Pourquoi : `pg_isready` est fourni par l'image officielle et teste vraiment le serveur. Le `$$` dans `compose.yml` empêche Compose d'interpréter la variable : c'est le shell du conteneur qui la lit.
