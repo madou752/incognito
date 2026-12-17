@@ -1,4 +1,5 @@
 export type Identity = { name: string; token: string };
+export type Message = { id: string; content: string };
 
 async function post(path: string, body: object, token = '') {
   const response = await fetch(`/api${path}`, {
@@ -28,6 +29,6 @@ export function createPseudonym(name: string): Promise<Identity> {
   return post('/pseudonyms', { name });
 }
 
-export function sendMessage(content: string, token: string): Promise<unknown> {
+export function sendMessage(content: string, token: string): Promise<Message> {
   return post('/messages', { content }, token);
 }

@@ -21,7 +21,7 @@ export function PseudonymForm({ onCreated }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="welcome" onSubmit={handleSubmit}>
       <label htmlFor="name">Choisissez un pseudonyme</label>
       <input
         id="name"
