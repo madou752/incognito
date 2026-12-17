@@ -1,3 +1,10 @@
+## v0.6.0 (2026-12-17)
+
+### Feat
+
+- **docker**: ajoute le script qui vérifie l'isolation des réseaux
+- **docker**: ajoute le mode prod avec compose.prod.yml
+
 ## v0.5.0 (2026-12-17)
 
 ### Feat
