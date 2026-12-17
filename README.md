@@ -22,7 +22,3 @@ Activer le hook qui vérifie le format des commits :
 ```sh
 git config core.hooksPath .githooks
 ```
-
-## Décisions techniques
-
-Voir [docs/DECISIONS.md](docs/DECISIONS.md).
