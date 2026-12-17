@@ -26,7 +26,10 @@ export function App() {
 
   return (
     <main>
-      <h1>Incognito</h1>
+      <header>
+        <h1>Incognito</h1>
+        <a href="http://localhost">Voir les messages</a>
+      </header>
       {identity ? (
         <MessageForm identity={identity} onChangePseudonym={clearIdentity} />
       ) : (
