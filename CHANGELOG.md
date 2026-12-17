@@ -1,3 +1,12 @@
+## v0.3.0 (2026-12-17)
+
+### Feat
+
+- **api**: ajoute la création et la lecture des messages
+- **api**: ajoute la création de pseudonymes avec jeton hashé
+- **api**: ajoute la route de santé
+- **api**: ajoute les entités et la première migration
+
 ## v0.2.0 (2026-12-17)
 
 ### Feat
