@@ -27,3 +27,7 @@ async function post(path: string, body: object, token = '') {
 export function createPseudonym(name: string): Promise<Identity> {
   return post('/pseudonyms', { name });
 }
+
+export function sendMessage(content: string, token: string): Promise<unknown> {
+  return post('/messages', { content }, token);
+}

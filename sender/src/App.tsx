@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Identity } from './api';
+import { MessageForm } from './MessageForm';
 import { PseudonymForm } from './PseudonymForm';
 
 function loadIdentity(): Identity | null {
@@ -27,7 +28,7 @@ export function App() {
     <main>
       <h1>Incognito</h1>
       {identity ? (
-        <button onClick={clearIdentity}>Changer de pseudonyme</button>
+        <MessageForm identity={identity} onChangePseudonym={clearIdentity} />
       ) : (
         <PseudonymForm onCreated={saveIdentity} />
       )}
