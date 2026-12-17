@@ -1,3 +1,14 @@
+## v0.4.0 (2026-12-17)
+
+### Feat
+
+- **sender**: ajoute l'écriture de messages
+- **sender**: ajoute le choix du pseudonyme
+
+### Refactor
+
+- **api**: simplifie les modules et la configuration
+
 ## v0.3.0 (2026-12-17)
 
 ### Feat
