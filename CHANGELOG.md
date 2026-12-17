@@ -1,3 +1,11 @@
+## v0.5.0 (2026-12-17)
+
+### Feat
+
+- **sender**: présente l'écriture comme un chat et ajoute le lien vers le Thread
+- **thread**: présente les messages comme un chat et ajoute le lien vers le Sender
+- **thread**: affiche les messages avec pagination et rafraîchissement
+
 ## v0.4.1 (2026-12-17)
 
 ### Refactor
