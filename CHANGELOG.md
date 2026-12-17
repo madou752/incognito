@@ -1,3 +1,9 @@
+## v0.4.1 (2026-12-17)
+
+### Refactor
+
+- **api**: remplace NestJS par Express dans un seul fichier
+
 ## v0.4.0 (2026-12-17)
 
 ### Feat
