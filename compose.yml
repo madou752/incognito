@@ -1,5 +1,6 @@
 services:
   db:
+    restart: unless-stopped
     image: postgres:16-alpine
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
@@ -16,6 +17,7 @@ services:
       retries: 10
 
   api:
+    restart: unless-stopped
     build: ./api
     environment:
       - PGHOST=db
@@ -44,6 +46,7 @@ services:
           path: ./api/package.json
 
   sender:
+    restart: unless-stopped
     build:
       context: ./sender
       target: dev
@@ -58,8 +61,14 @@ services:
     depends_on:
       api:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   thread:
+    restart: unless-stopped
     build:
       context: ./thread
       target: dev
@@ -74,6 +83,11 @@ services:
     depends_on:
       api:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
 volumes:
   db-data:
