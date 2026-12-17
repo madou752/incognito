@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { HealthModule } from './health/health.module.js';
+import { MessagesModule } from './messages/messages.module.js';
 import { CreateTables } from './migrations/create-tables.js';
 import { PseudonymsModule } from './pseudonyms/pseudonyms.module.js';
 
@@ -19,6 +20,7 @@ import { PseudonymsModule } from './pseudonyms/pseudonyms.module.js';
       installExtensions: false,
     }),
     PseudonymsModule,
+    MessagesModule,
     HealthModule,
   ],
 })
