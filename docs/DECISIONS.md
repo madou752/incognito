@@ -29,3 +29,9 @@
 - Décision : volume nommé `db-data` monté sur `/var/lib/postgresql/data`.
 - Alternatives écartées : bind mount vers un dossier de l'hôte (problèmes de permissions et de performance sous Windows, données mêlées au code source).
 - Pourquoi : le volume est géré par Docker, indépendant du système de fichiers de l'hôte. Il est conservé par `docker compose down` et supprimé seulement avec `down -v`.
+
+## 6. Secrets dans `.env`
+- Contexte : la base a besoin d'un utilisateur, d'un mot de passe et d'un nom de base.
+- Décision : les valeurs sont dans `.env`, non versionné (ignoré par `.gitignore`). `.env.example` est versionné avec des valeurs factices. `compose.yml` lit les valeurs par interpolation `${POSTGRES_PASSWORD}`.
+- Alternatives écartées : mot de passe écrit en dur dans `compose.yml` (il finirait sur GitHub), Docker secrets (prévus pour Swarm, plus lourds pour un environnement de dev).
+- Pourquoi : aucun secret dans l'historique Git. Un nouveau développeur copie `.env.example` en `.env` et choisit ses propres valeurs.
