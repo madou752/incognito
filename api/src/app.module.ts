@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { HealthModule } from './health/health.module.js';
 import { CreateTables } from './migrations/create-tables.js';
+import { PseudonymsModule } from './pseudonyms/pseudonyms.module.js';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { CreateTables } from './migrations/create-tables.js';
       uuidExtension: 'pgcrypto',
       installExtensions: false,
     }),
+    PseudonymsModule,
     HealthModule,
   ],
 })
