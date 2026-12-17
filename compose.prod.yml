@@ -1,0 +1,10 @@
+services:
+  sender:
+    build:
+      target: prod
+    volumes: !reset []
+
+  thread:
+    build:
+      target: prod
+    volumes: !reset []
