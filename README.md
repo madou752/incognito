@@ -11,6 +11,26 @@ Forum anonyme conteneurisé : les utilisateurs publient des messages sous un pse
 | `api` | Création et lecture des messages | Réseau interne uniquement |
 | `db` | PostgreSQL 16 | Réseau interne `db` uniquement |
 
+## Architecture
+
+```mermaid
+flowchart LR
+    browser([Navigateur]) -- "localhost:80" --> thread[Thread<br/>React]
+    browser -- "localhost:8080" --> sender[Sender<br/>React]
+    thread -- "/api, réseau back" --> api[API<br/>Express]
+    sender -- "/api, réseau back" --> api
+    api -- "réseau db" --> db[(PostgreSQL)]
+    db --- volume[(Volume db-data)]
+```
+
+| Réseau | Services | Rôle |
+|---|---|---|
+| `public` | thread, sender | Publie les ports 80 et 8080 sur la machine |
+| `back` (interne) | thread, sender, api | Les fronts joignent l'API, sans accès à Internet |
+| `db` (interne) | api, db | Seule l'API joint la base |
+
+Le navigateur appelle `/api` sur le front, qui relaie vers l'API. L'API et la base n'ont aucun port publié et pas d'accès à Internet. Les messages sont gardés dans le volume `db-data`.
+
 ## Après un clone
 
 Prérequis : Docker Desktop lancé et Git. Les commandes se tapent dans PowerShell, à la racine du projet.
